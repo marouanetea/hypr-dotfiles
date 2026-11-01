@@ -6,30 +6,30 @@ import QtQuick
 
 QtObject {
 // UI colors
-    property color accent:              "#aec6ff"
+    property color accent:              "#81d3df"
 
-	property color accent_fg_primary:   "#102d5e"
-	property color accent_bg_primary:   "#aec6ff"
+	property color accent_fg_primary:   "#00353a"
+	property color accent_bg_primary:   "#81d3df"
 
-	property color accent_fg_secondary: "#272f40"
-	property color accent_bg_secondary: "#bfc6dc"
+	property color accent_fg_secondary: "#1a3236"
+	property color accent_bg_secondary: "#b1cbd0"
 
-	property color accent_fg_tertiary:  "#3f2641"
-	property color accent_bg_tertiary:  "#dfbbde"
+	property color accent_fg_tertiary:  "#222e4b"
+	property color accent_bg_tertiary:  "#bac6ea"
 
-	property color window_bg:     "#121318"
-	property color window_fg:     "#e2e2e9"
+	property color window_bg:     "#0e1415"
+	property color window_fg:     "#dee3e4"
 
-	property color popover_bg_dim:    "#121318"
-	property color popover_bg:    "#1f2126"
+	property color popover_bg_dim:    "#0e1415"
+	property color popover_bg:    "#1c2223"
 
 // Reglar colors
 	property color red:     "#ffb2b9"
-	property color orange:  "#ffb59c"
+	property color orange:  "#faba73"
 	property color yellow:  "#b8cf84"
 	property color green:   "#95d5a7"
-	property color cyan:    "#82d3e2"
-	property color blue:    "#b7c4ff"
+	property color cyan:    "#80d4da"
+	property color blue:    "#afc6ff"
 	property color magenta: "#e4b7f3"
 	property color purple:  "#e4b7f3"
 

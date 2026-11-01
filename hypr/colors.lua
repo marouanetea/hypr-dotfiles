@@ -3,9 +3,9 @@
 -- =========================================================================
 
 local colors = {
-	primary_col = "0xffaec6ff",
-	secondary_col = "0xffbfc6dc",
-	background_col  = "0xff121318"
+	primary_col = "0xff81d3df",
+	secondary_col = "0xffb1cbd0",
+	background_col  = "0xff0e1415"
 }
 
 return colors

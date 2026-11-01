@@ -99,6 +99,13 @@ QtObject {
         }
         return window.lastIpcObject.class;
     }
+    function titleForWindow(window: HyprlandToplevel): string {
+        if (window.lastIpcObject.title === undefined || window.lastIpcObject.title === null) {
+            Hyprland.refreshToplevels();
+            Hyprland.refreshWorkspaces();
+        }
+        return window.lastIpcObject.title;
+    }
 
     function iconForWindow(window: HyprlandToplevel): string {
         let windowClass = classForWindow(window);

@@ -3,9 +3,9 @@ import QtQuick
 
 QtObject {
     // Fonts
-    property string fontFamily: "JetBrainsMono Nerd Font"
-    property int fontSizeText: 14
-    property int fontSizeIcon: 14
+    property string fontFamily: "Dubai"
+    property string nerdFontFamily : "JetBrainsMono Nerd Font Propo"
+    property int fontSizeText: 13
     property real lineHeight: 0.7
 
     // Spacings & Layout
@@ -28,8 +28,8 @@ QtObject {
         property int buttonPadding: 4
 
         //workspaces
-        property int ws_hSpacing : 6
-        property int ws_vSpacing : 2
+        property int ws_hPadding : 2
+        property int ws_vPadding : 2
         property int appIconButtonPadding : 2
         property int workspacePaddin : 2
         property int appIconButtonBorderRadius : 40
@@ -54,5 +54,8 @@ QtObject {
 
     //animations:
     property int colorAnimDuration: 150
-    property var colorAnimType: Easing.OutQuad
+    property var colorAnimType: Easing.InOutCubic
+
+    property int geometryAnimDuration: 400
+    property var geometryAnimType: Easing.InOutCubic
 }

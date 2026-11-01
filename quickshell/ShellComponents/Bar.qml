@@ -33,9 +33,22 @@ PanelWindow {
 
     property var bg_color: Qt.alpha(Colors.window_bg, Config.barAlpha)
 
+    // --- launcher button to the left
+    MyButton {
+        id : launchButton
+        anchors.left: parent.left
+        width : height
+        height : parent.height
+
+        text : "󰣇"
+
+        onClicked : {root.launchClicked();}
+    }
     // --- Left Widget (Stats Leaf) ---
     MyCard {
-        anchors.left: parent.left
+        anchors.left: launchButton.right
+        anchors.leftMargin: 8
+
         color: bg_color
 
         horizontalPadding: Config.barHorizontalPadding
@@ -43,7 +56,6 @@ PanelWindow {
 
         width : 450
         height : parent.height
-
         SystemStats {}
     }
 

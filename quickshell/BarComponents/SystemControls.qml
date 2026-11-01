@@ -6,18 +6,19 @@ import "../config"
 import "../widgets"
 
 RowLayout {
+    anchors.fill : parent
     spacing: Config.itemSpacing
     property int mediumSize : 100 //set this to whatever, it works as a hint for RowLayout
     property int smallSize : 50
     property int bigSize: 150
     
     //Audio
-    MyTextButton {
+    MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: mediumSize
-
-        text:   (AudioService.muted ? "󰝟  " : "󰕾  ") + AudioService.volume + "%"
+        icon: AudioService.muted ? "󰝟" : "󰕾"
+        text:  AudioService.volume + "%"
         //functionality
         onClicked: {AudioService.toggleMute();}
         onRightClicked : {AudioService.toggleMute();}
@@ -26,19 +27,19 @@ RowLayout {
     }
 
     //Brightness
-    MyTextButton {
+    MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: mediumSize
-
-        text:   "󰃠  " + BrightnessService.brightness + "%"
+        icon : "󰃠"
+        text:   BrightnessService.brightness + "%"
         //functionality
         onScrollUp : { BrightnessService.brightnessUp();}
         onScrollDown : { BrightnessService.brightnessDown();}
     }
 
     //Keyboard Layout
-    MyTextButton {
+    MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: mediumSize
@@ -50,12 +51,12 @@ RowLayout {
     }
 
     //blueTooth
-    MyTextButton {
+    MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: smallSize
 
-        text: " "
+        icon: ""
         //functionality
         property Process bluetoothProc : Process{
             command: ["sh", "-c", "overskride >/dev/null 2>&1 &"] 
@@ -65,12 +66,12 @@ RowLayout {
     }
 
     //Wifi
-    MyTextButton {
+    MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: smallSize
 
-        text: "󰖩 "
+        icon: "󰖩"
         //functionality
         property Process wifiProc : Process{
             command: ["setsid", "-f", "nmgui"]
@@ -80,12 +81,12 @@ RowLayout {
     }
 
     //Notification center aka SwayNC
-    MyTextButton {
+    MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: smallSize
 
-        text: "󰂚 "
+        icon: "󰂚"
         //functionality
         property Process swayncProc : Process{
             command: ["sh", "-c", "swaync-client -t -sw >/dev/null 2>&1 &"]
@@ -95,7 +96,7 @@ RowLayout {
     }
 
     //Clock:
-    MyTextCard {
+    MyButton {
         id: clockCard
         Layout.fillWidth: true
         Layout.fillHeight: true

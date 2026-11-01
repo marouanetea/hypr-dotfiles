@@ -6,7 +6,7 @@ import "../config"
 
 QtObject {
     id: root
-
+ 
     property int temp: 0
 
     property Process tempProc: Process {

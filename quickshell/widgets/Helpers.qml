@@ -45,4 +45,21 @@ QtObject {
         return Qt.rgba(r, g, b, a);
     }
     
+    function overlayColors(base, top, ratio) {
+        // 1. Establish the effective alpha of the top layer
+        let topAlpha = top.a * ratio;
+        
+        // 2. Calculate the final output alpha channel
+        let outAlpha = topAlpha + base.a * (1 - topAlpha);
+        
+        // Prevent division by zero if both colors are fully transparent
+        if (outAlpha === 0) return Qt.rgba(0, 0, 0, 0);
+
+        // 3. Blend the RGB channels using standard source-over compositing
+        let outR = (top.r * topAlpha + base.r * base.a * (1 - topAlpha)) / outAlpha;
+        let outG = (top.g * topAlpha + base.g * base.a * (1 - topAlpha)) / outAlpha;
+        let outB = (top.b * topAlpha + base.b * base.a * (1 - topAlpha)) / outAlpha;
+
+        return Qt.rgba(outR, outG, outB, outAlpha);
+    }
 }

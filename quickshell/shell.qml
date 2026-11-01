@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import "ShellComponents"
+import "widgets"
 
 ShellRoot {
     id: root
@@ -24,7 +25,7 @@ ShellRoot {
             }
         }
     }
-    /*Launcher {
-        id: launcher
-    }*/
+    Scope {
+        Launcher {id : launcher}
+    }
 }

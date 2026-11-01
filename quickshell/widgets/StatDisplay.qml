@@ -8,19 +8,13 @@ Item{
     property int value: 0
     property string unit: "%"
     property string state : ""
-    property var icon: "X"
+    property var icon: ""
 
     //exposing the basic functionalities of the innerText element
-    property alias text: innerText.text
-    property alias color: innerText.color
-    property alias font: innerText.font
+    property var color: Helpers.getHeatMapColor(inverseColor ? 100 - root.value : root.value)
     
-    property alias horizontalAlignment: innerText.horizontalAlignment
-    property alias verticalAlignment: innerText.verticalAlignment
-    
-    property alias elide: innerText.elide
-    property alias wrapMode: innerText.wrapMode
-
+    implicitWidth : iconText.width + innerText.width
+    implicitHeight : iconText.height + innerText.height
     function getCurrentIcon() {
             // If the user passed a single string, just return it directly
             if (typeof icon === "string") {
@@ -38,18 +32,41 @@ Item{
             
             return icon[index];
         }
-
+    Item{
+        id : space
+        anchors.left: parent.left
+        anchors.top : parent.top
+        anchors.bottom : parent.bottom
+        implicitWidth : (root.width - iconText.width - innerText.width)/2
+    }
     Text {
-        id: innerText
+        id: iconText
 
-        anchors.fill: parent
+        anchors.left: space.right
+        anchors.top : parent.top
+        anchors.bottom : parent.bottom
         
+        font.family: Config.nerdFontFamily
         font.pixelSize: Config.fontSizeText
-        horizontalAlignment: Text.AlignHCenter
         verticalAlignment : Text.AlignVCenter
         lineHeight: Config.lineHeight
 
-        color: Helpers.getHeatMapColor(inverseColor ? 100 - root.value : root.value)
-        text: root.state + getCurrentIcon() + root.value + root.unit
+        color: root.color
+        text: root.state + (root.state =="" ? "" :" ")+ getCurrentIcon()
+    }
+    Text {
+        id: innerText
+
+        anchors.left: iconText.right
+        anchors.top : parent.top
+        anchors.bottom : parent.bottom
+        
+        font.family: Config.fontFamily
+        font.pixelSize: Config.fontSizeText
+        verticalAlignment : Text.AlignVCenter
+        lineHeight: Config.lineHeight
+
+        color: root.color
+        text: " " + root.value +" " + root.unit
     }
 }

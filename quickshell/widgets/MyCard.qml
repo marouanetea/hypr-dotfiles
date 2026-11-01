@@ -21,16 +21,34 @@ Rectangle {
     property int horizontalPadding: Config.cardPadding
     property int verticalPadding: Config.cardPadding
 
-    default property alias content: wrapperItem.child
+    default property alias content: innerItem.data
     property alias rootChildren: root.data
+    readonly property alias innerWidth : innerItem.width
+    readonly property alias innerHeight : innerItem.height
+    readonly property alias innerChildrenWidth : innerItem.childrenRect.width
+    readonly property alias innerChildrenHeight : innerItem.childrenRect.height
 
-    WrapperItem {
-        id: wrapperItem
-        anchors.fill: parent
-
+    Item {
+        id: innerItem
+        anchors.fill: root
+        //resizeChild : false
         anchors.topMargin: verticalPadding
         anchors.bottomMargin: verticalPadding
         anchors.leftMargin: horizontalPadding
         anchors.rightMargin: horizontalPadding
+    }
+
+    //animations
+    Behavior on width {
+        NumberAnimation {
+            duration: Config.geometryAnimDuration
+            easing.type: Config.geometryAnimType
+        }
+    }
+    Behavior on height {
+        NumberAnimation {
+            duration: Config.geometryAnimDuration
+            easing.type: Config.geometryAnimType
+        }
     }
 }
