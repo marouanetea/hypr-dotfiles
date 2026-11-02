@@ -16,5 +16,7 @@ MyMenuCard {
     //position
     anchors { left: true ; top: true;}
     margins {left : 8; top : 8;}
-    LauncherMenu{}
+    LauncherMenu{
+        anchors.fill : parent
+    }
 }

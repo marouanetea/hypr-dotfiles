@@ -10,3 +10,4 @@ singleton KeyboardLayoutService KeyboardLayoutService.qml
 singleton NetworkService NetworkService.qml
 singleton RamService RamService.qml
 singleton TempService TempService.qml
+singleton DesktopEntriesService DesktopEntriesService.qml

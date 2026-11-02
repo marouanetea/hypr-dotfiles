@@ -64,7 +64,7 @@ PanelWindow {
         clip : true
     }
     
-    default property alias content: myCard.data
+    default property alias content: myCard.content
 
     property alias cardColor: myCard.color
     property alias cardBorder: myCard.border

@@ -56,6 +56,6 @@ QtObject {
     property int colorAnimDuration: 150
     property var colorAnimType: Easing.InOutCubic
 
-    property int geometryAnimDuration: 400
+    property int geometryAnimDuration: 150
     property var geometryAnimType: Easing.InOutCubic
 }

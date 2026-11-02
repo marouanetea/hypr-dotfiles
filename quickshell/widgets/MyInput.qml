@@ -22,7 +22,7 @@ MyCard {
         anchors.fill: parent
         verticalAlignment: TextInput.AlignVCenter
 
-        color: Colors.popover_fg
+        color: Colors.window_fg
         font.pixelSize: Config.fontSizeText
         selectionColor: Colors.accent_bg_primary
         selectedTextColor: Colors.accent_fg_primary
