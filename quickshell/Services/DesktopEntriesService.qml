@@ -1,66 +1,80 @@
 pragma Singleton
 
 import QtQuick
+import QtCore
 import Quickshell
 import "../config"
 
 QtObject {
     id: root
 
-    property string filter: ""
-    function setFilter (value : String){
-        filter = value
+    //search history
+    property Settings historySetting : Settings {
+        category: "LauncherHistory"
+        // Persistent raw string stored on disk
+        property string historyData: "{}"
+    }
+    property var launchHistory: {
+        try {
+            return JSON.parse(historySetting.historyData);
+        } catch (e) {
+            return {};
+        }
+    }
+    function registerLaunch(entry) {
+        let key = entry.name;
+        if (!key) return;
+
+        // Mutate local object
+        launchHistory[key] = (launchHistory[key] || 0) + 1;
+
+        // Persist to Settings (triggers auto-save to disk)
+        historySetting.historyData = JSON.stringify(launchHistory);
+        
+        updateListModel();
     }
     
     property ListModel appsModel : ListModel{}
+    property int appsModelVersion : 0
+    property var rawApps : DesktopEntries.applications.values
 
-    function updateFilter() {
+function updateListModel() {
         root.appsModel.clear();
 
-        let rawApps = DesktopEntries.applications.values;
-        let query = root.filter.toLowerCase().trim();
         let results = [];
 
         for (let i = 0; i < rawApps.length; i++) {
             let entry = rawApps[i];
             if (!entry) continue;
 
-            let name = entry.name ? entry.name.toLowerCase() : "";
-            let comment = entry.comment ? entry.comment.toLowerCase() : "";
-            let exec = entry.execString ? entry.execString.toLowerCase() : "";
+            let usageCount = root.launchHistory[entry.name] || 0;
 
-            // 2. Evaluate match (and compute your score here later)
-            let matches = (query === "" || 
-                           name.includes(query) || 
-                           comment.includes(query) || 
-                           exec.includes(query));
-
-            if (matches) {
-                // Placeholder score calculation
-                let score = 0;
-                if (name === query) score += 100;
-                else if (name.startsWith(query)) score += 50;
-                else if (name.includes(query)) score += 20;
-                else score += 1;
-                console.log(entry + "  " + score)
-                results.push({
-                    entry: entry,
-                    score: score
-                });
-            }
+            results.push({
+                entry: entry,
+                score: usageCount
+            });
         }
+
+        // Sort descending by calculated score
         results.sort((a, b) => b.score - a.score);
 
-        // 4. Populate the ListModel
+        // Populate ListModel
         for (let i = 0; i < results.length; i++) {
-            root.appsModel.append({modelData : results[i].entry});
+            root.appsModel.append({ 
+                funcData: results[i].entry,
+                displayData : {
+                    text : results[i].entry.name,
+                    description : results[i].entry.comment,
+                    icon : results[i].entry.icon
+                },
+                keywords : results[i].entry.name + ";" + results[i].entry.comment + ";" + results[i].entry.exec
+            });
         }
-        
+        appsModelVersion = appsModelVersion > 1000 ? 0 : appsModelVersion+1
     }
-
-    onFilterChanged: updateFilter()
+    onRawAppsChanged : {updateListModel(); console.log("from raw apps changed")}
 
     Component.onCompleted: {
-        updateFilter();
+        updateListModel();
     }
 }

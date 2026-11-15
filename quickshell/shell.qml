@@ -1,4 +1,5 @@
 //@ pragma IconTheme Papirus
+//@ pragma Env QT_LOGGING_RULES = qt.qpa.wayland.textinput.warning=false
 
 import QtQuick
 import Quickshell
@@ -27,5 +28,8 @@ ShellRoot {
     }
     Scope {
         Launcher {id : launcher}
+    }
+    Scope {
+        Test {id : test}
     }
 }

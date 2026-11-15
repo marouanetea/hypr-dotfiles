@@ -11,7 +11,7 @@ local general = {
 
 	-- Prefered programs
 	terminal    = "kitty",
-	fileManager = "nautilus",
+	fileManager = "nautilus --new-window",
 	browser = "chromium",
 	musicPlayer = "g4music",
 

@@ -1,41 +1,36 @@
 import QtQuick
+import QtQuick.Controls
+
 import "../config"
 
-MyCard {
+TextField {
     id: root
 
-    property alias text: input.text
-    property alias placeholderText: placeholder.text
+    property bool disableRightLeftKeys : false
+    color: Colors.window_fg
+    placeholderTextColor: Colors.window_fg
 
-    //color
-    border.color: input.activeFocus ? Colors.accent_bg_primary : Colors.accent_fg_primary
-    border.width: 1
+    selectionColor: Colors.accent_bg_primary
+    selectedTextColor: Colors.accent_fg_primary
     
-    //radius
-    topLeftRadius: Config.defaultRadius
-    topRightRadius: Config.defaultRadius
-    bottomLeftRadius: Config.defaultRadius
-    bottomRightRadius: Config.defaultRadius
+    leftPadding: Config.defaultInputPadding
+    rightPadding: Config.defaultInputPadding
 
-    TextInput {
-        id: input
-        anchors.fill: parent
-        verticalAlignment: TextInput.AlignVCenter
+    font.family: Config.fontFamily
+    font.pixelSize: Config.fontSizeText
+    verticalAlignment : Text.AlignVCenter
+    height : Config.defaultInputHeight
+    
+    //Background rectangle
 
-        color: Colors.window_fg
-        font.pixelSize: Config.fontSizeText
-        selectionColor: Colors.accent_bg_primary
-        selectedTextColor: Colors.accent_fg_primary
-        Text {
-            id: placeholder
-            anchors.fill: parent
-            verticalAlignment: Text.AlignVCenter
+    background : Rectangle {
+        id : backgroundRect
+        radius: Config.defaultRadius
+        color: Colors.window_bg
 
-            color: Colors.accent_bg_tertiary
-            font.pixelSize: parent.font.pixelSize
-            visible: !input.text && !input.activeFocus
-            elide: Text.ElideRight
-            text: "placeholder sample text"
-        }
+        border.color: root.activeFocus ? Colors.accent_bg_primary : Colors.accent_fg_secondary
+        border.width: 1
     }
+
+    property alias innerBackground : backgroundRect
 }

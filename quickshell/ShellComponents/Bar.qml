@@ -4,7 +4,8 @@ import Quickshell
 import Quickshell.Wayland
 import "../BarComponents"
 import "../widgets" 
-import "../config" 
+import "../config"
+import "../Services"
 
 PanelWindow {
     id: root
@@ -39,8 +40,8 @@ PanelWindow {
         anchors.left: parent.left
         width : height
         height : parent.height
-
-        text : "󰣇"
+        bgColor : bg_color
+        icon : "󰣇"
 
         onClicked : {root.launchClicked();}
     }
@@ -85,5 +86,6 @@ PanelWindow {
 
         SystemControls {}
     }
+    property var bs : WallpaperService.wallpaperData
 
 }

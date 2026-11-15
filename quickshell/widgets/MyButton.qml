@@ -15,13 +15,13 @@ MyCard {
     signal scrollDown()
     signal mouseEntered()
     signal mouseExited()
+    signal mouseMoved()
 
     rootChildren: [
         MouseArea {
             id: mouseArea
             anchors.fill: root 
             hoverEnabled: true
-
             acceptedButtons: Qt.LeftButton | Qt.RightButton
 
             onClicked: event => {
@@ -38,18 +38,25 @@ MyCard {
             onExited: {
                 root.mouseExited();
             }
+            onPositionChanged : {
+                root.mouseMoved();
+            }
         }
     ]
     readonly property bool hovered: mouseArea.containsMouse
     readonly property bool pressed: mouseArea.pressed
 
-    //------ Color management ------//
+    //------ Color management -----------------------------------------//
+
     property color bgColor : "transparent"
     property color fgColor : Colors.window_fg
-    property color highlighColor : Colors.window_fg
     property color accentBgColor : Colors.accent_bg_primary
     property color accentFgColor : Colors.accent_fg_primary
-    property bool isActive : false
+    property color iconBgColor : Colors.accent_bg_secondary
+    property color iconFgColor : Colors.accent_fg_secondary
+    property color highlighColor : Colors.window_fg
+    
+    property bool selected : false
     
     property real highlightValue : 0.1
     property real highlight : highlightValue*(hovered + pressed)
@@ -60,38 +67,43 @@ MyCard {
         }
     }
 
-    color: Helpers.overlayColors(bgColor, highlighColor, highlight)
-    readonly property color textColor: fgColor
-    readonly property color activeColor: isActive ? Helpers.overlayColors(accentBgColor, highlighColor, highlight * accentBgColor.a) : "transparent"
-    readonly property color activeTextColor:accentFgColor
     
-    border.color : textColor
+    readonly property color buttonFgColor: selected? accentFgColor : fgColor
+    readonly property color buttonBgColor : selected? accentBgColor : bgColor
+    readonly property color iconBg : selected? accentBgColor : iconBgColor
+    readonly property color iconFg : selected? accentFgColor : iconFgColor
+    
+    color: Helpers.overlayColors(buttonBgColor, highlighColor, highlight)
+    border.color : buttonFgColor
 
     //------ Font properties -------//
     property int fontPixelSize : Config.fontSizeText
     property real textLineHeight : Config.lineHeight
     property var textHorizontalAlignment : (icon =="") ? Text.AlignHCenter : Text.AlignLeft
-
-
+    property var textElide : Text.ElideRight
+    property var textWrap : Text.NoWrap
    
     //------ Default padding and sizes ------//
-    horizontalPadding: Config.buttonPadding
-    verticalPadding: Config.buttonPadding 
-    //------ Content ------------------------//
+    horizontalPadding: Config.defaultPadding
+    verticalPadding: Config.defaultPadding 
+    //------ Content aliases ------------------------//
     property alias text: textItem.text
     property alias description: descriptionItem.text
     property string icon : ""
     //------ Animated Geometry --------------//
-    property int midPointX : (icon =="") ? 0 : (text ==="" && description ==="") ? root.innerWidth : root.innerHeight
-    property int midPointY : (description ==="") ? 0 : (text ==="") ? root.innerHeight :  root.innerHeight / 2
+    property int midPointX : (icon =="") ? 0 : (text =="" && description =="") ? innerWidth : innerHeight
+    property int midPointY : (description =="") ? 0 : (text =="") ? innerHeight :  innerHeight / 2
+    property int midPointPadding : (icon =="") ? 0 : horizontalPadding
 
     Behavior on midPointX {
+        enabled: root.enableAnimation
         NumberAnimation {
             duration: Config.geometryAnimDuration
             easing.type: Config.geometryAnimType
         }
     }
     Behavior on midPointY {
+        enabled: root.enableAnimation
         NumberAnimation {
             duration: Config.geometryAnimDuration
             easing.type: Config.geometryAnimType
@@ -109,34 +121,33 @@ MyCard {
         Rectangle {
             width: parent.sideLength
             height: parent.sideLength
-            color: activeColor
+            color: iconBg
             radius : width
             anchors.centerIn: parent
+            visible : iconItem.status != Image.Ready
+            Text {
+                id : iconTextItem
+                anchors.fill: parent
+                fontSizeMode: Text.Fit
+                font.family: Config.nerdFontFamily
+                font.pixelSize: parent.height*0.8
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment : Text.AlignVCenter
+                color: iconFg
+                text : icon
+            }
         }
         IconImage {
             id: iconItem
             anchors.fill : parent
-            anchors.margins: parent.width * 0.05
             source: Quickshell.iconPath(icon, true)
-        }
-        Text {
-            id : iconTextItem
-            anchors.fill: parent
-            anchors.margins: 2
-            fontSizeMode: Text.Fit
-            font.family: Config.nerdFontFamily
-            font.pixelSize: parent.height*0.8
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment : Text.AlignVCenter
-            color: root.textColor
-            text : (iconItem.status === Image.Ready) ? "" : icon
         }
     }
     //------ Text ------//
     Rectangle {
         anchors.top : parent.top
         anchors.right : parent.right
-        implicitWidth : root.innerWidth - midPointX
+        implicitWidth : root.innerWidth - midPointX - midPointPadding
         implicitHeight : root.innerHeight - midPointY
         color : "transparent"
         Text {
@@ -144,17 +155,19 @@ MyCard {
             anchors.fill: parent
             font.family: Config.fontFamily
             font.pixelSize: fontPixelSize
+            elide : textElide
+            wrapMode : textWrap
             horizontalAlignment: textHorizontalAlignment
             verticalAlignment : Text.AlignVCenter
             lineHeight: textLineHeight
-            color: root.textColor
+            color: buttonFgColor
         }
     }
     //------ Description ------//
     Rectangle {
         anchors.right : parent.right
         anchors.bottom : parent.bottom
-        implicitWidth : root.innerWidth - midPointX
+        implicitWidth : root.innerWidth - midPointX - midPointPadding
         implicitHeight : midPointY
         color : "transparent"
         Text {
@@ -162,10 +175,12 @@ MyCard {
             anchors.fill: parent
             font.family: Config.fontFamily
             font.pixelSize: fontPixelSize
+            elide : textElide
+            wrapMode : textWrap
             horizontalAlignment: textHorizontalAlignment
             verticalAlignment : Text.AlignVCenter
             lineHeight: textLineHeight
-            color: root.textColor
+            color: buttonFgColor
         }
     }
     

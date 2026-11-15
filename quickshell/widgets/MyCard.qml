@@ -18,8 +18,10 @@ Rectangle {
     bottomLeftRadius: Config.defaultRadius
     bottomRightRadius: Config.defaultRadius
 
-    property int horizontalPadding: Config.cardPadding
-    property int verticalPadding: Config.cardPadding
+    property int horizontalPadding: Config.defaultPadding
+    property int verticalPadding: Config.defaultPadding
+
+    property bool enableAnimation : true
 
     default property alias content: innerItem.data
     property alias rootChildren: root.data
@@ -31,7 +33,6 @@ Rectangle {
     Item {
         id: innerItem
         anchors.fill: root
-        //resizeChild : false
         anchors.topMargin: verticalPadding
         anchors.bottomMargin: verticalPadding
         anchors.leftMargin: horizontalPadding
@@ -40,12 +41,14 @@ Rectangle {
 
     //animations
     Behavior on width {
+        enabled: root.enableAnimation
         NumberAnimation {
             duration: Config.geometryAnimDuration
             easing.type: Config.geometryAnimType
         }
     }
     Behavior on height {
+        enabled: root.enableAnimation
         NumberAnimation {
             duration: Config.geometryAnimDuration
             easing.type: Config.geometryAnimType

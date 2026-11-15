@@ -12,11 +12,20 @@ RowLayout {
     property int smallSize : 50
     property int bigSize: 150
     
+    property color iconBg : "transparent"
+    property color iconFg : Colors.window_fg
+    property int h_padding : 0
+    
     //Audio
     MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: mediumSize
+
+        iconBgColor : parent.iconBg
+        iconFgColor : parent.iconFg
+        horizontalPadding : parent.h_padding
+
         icon: AudioService.muted ? "󰝟" : "󰕾"
         text:  AudioService.volume + "%"
         //functionality
@@ -31,6 +40,11 @@ RowLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: mediumSize
+
+        iconBgColor : parent.iconBg
+        iconFgColor : parent.iconFg
+        horizontalPadding : parent.h_padding
+
         icon : "󰃠"
         text:   BrightnessService.brightness + "%"
         //functionality
@@ -44,7 +58,12 @@ RowLayout {
         Layout.fillHeight: true
         Layout.preferredWidth: mediumSize
 
+        iconBgColor : parent.iconBg
+        iconFgColor : parent.iconFg
+        horizontalPadding : parent.h_padding
+
         text:   KeyboardLayoutService.currentLayout
+        icon :"󰌌"
         //functionality
         onClicked: {KeyboardLayoutService.cycleLayout();}
         onRightClicked : {KeyboardLayoutService.cycleLayout();}
@@ -55,6 +74,10 @@ RowLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: smallSize
+
+        iconBgColor : parent.iconBg
+        iconFgColor : parent.iconFg
+        horizontalPadding : parent.h_padding
 
         icon: ""
         //functionality
@@ -71,6 +94,10 @@ RowLayout {
         Layout.fillHeight: true
         Layout.preferredWidth: smallSize
 
+        iconBgColor : parent.iconBg
+        iconFgColor : parent.iconFg
+        horizontalPadding : parent.h_padding
+
         icon: "󰖩"
         //functionality
         property Process wifiProc : Process{
@@ -85,6 +112,10 @@ RowLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: smallSize
+
+        iconBgColor : parent.iconBg
+        iconFgColor : parent.iconFg
+        horizontalPadding : parent.h_padding
 
         icon: "󰂚"
         //functionality
@@ -101,6 +132,11 @@ RowLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: bigSize
+
+        iconBgColor : parent.iconBg
+        iconFgColor : parent.iconFg
+        horizontalPadding : parent.h_padding
+        verticalPadding : parent.h_padding
         // Store the live date object
         property var dateTime: new Date()
 
@@ -113,6 +149,7 @@ RowLayout {
         }
 
         // Format using Qt's built-in formatting utilities
-        text: Qt.formatTime(dateTime, "hh:mm") + "\n" +Qt.formatDate(dateTime, "dd MMM yyyy")
+        text: Qt.formatTime(dateTime, "hh:mm")
+        description : Qt.formatDate(dateTime, "dd MMM yyyy")
     }
 }

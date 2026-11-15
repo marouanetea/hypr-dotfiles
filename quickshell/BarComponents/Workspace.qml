@@ -100,9 +100,14 @@ MyCard {
 
                 implicitWidth : workspace.innerHeight
                 implicitHeight : workspace.innerHeight
-                text : ""
-                verticalPadding : 10
-                fgColor : Colors.window_fg
+                icon : " "
+                verticalPadding : isActive ? 0 : 8
+                Behavior on verticalPadding {
+                    NumberAnimation {
+                        duration: Config.geometryAnimDuration
+                        easing.type: Config.geometryAnimType
+                    }
+                }
                 onClicked: {
                     HyprService.focusWorkspace(wsId);
                 }
@@ -130,13 +135,11 @@ MyCard {
                 highlight : Rectangle {
                     color: "transparent";
                 }
-                highlightMoveVelocity : 1000
 
                 delegate: MyButton { 
                     id: appIconButton
 
-                    required property var modelData
-                    isActive: HyprService.isActiveWindow(modelData)
+                    property bool isActive: HyprService.isActiveWindow(modelData)
                     anchors.verticalCenter: parent.verticalCenter
                     //no padding
                     horizontalPadding : 0

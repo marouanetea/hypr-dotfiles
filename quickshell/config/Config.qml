@@ -5,8 +5,26 @@ QtObject {
     // Fonts
     property string fontFamily: "Dubai"
     property string nerdFontFamily : "JetBrainsMono Nerd Font Propo"
-    property int fontSizeText: 13
+    property int fontSizeText: 14
     property real lineHeight: 0.7
+
+    //general values
+    property int defaultRadius: 10
+    property int defaultSpacing : 4
+    property int defaultPadding : 4
+    property real defaultAlpha : 0.8
+
+    //input
+    property int defaultInputPadding : 12
+    property int defaultInputHeight : 40
+
+    //Launcher
+    property int launcherWidth : 600
+    property int launcherHeight : 652
+    property int launcherPadding : 8
+    property int sideMenuButtonHeight : 45
+    property int launcherButtonHeight : 58
+
 
     // Spacings & Layout
         //card defaults
@@ -24,8 +42,7 @@ QtObject {
         property real barAlpha : 0.8
         property int barRadius : 15
 
-        //button
-        property int buttonPadding: 4
+        
 
         //workspaces
         property int ws_hPadding : 2
@@ -44,7 +61,7 @@ QtObject {
 
 
     // Radii
-    property int defaultRadius: 8
+    
 
     //process 
     property int timerInterval: 1000
