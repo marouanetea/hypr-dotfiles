@@ -10,9 +10,6 @@ import "../Services"
 PanelWindow {
     id: root
 
-    //signals
-    signal launchClicked()
-
     //screen: root.targetScreen
     implicitWidth: screen ? screen.width : 800
     implicitHeight: Config.barHeight
@@ -43,7 +40,7 @@ PanelWindow {
         bgColor : bg_color
         icon : "󰣇"
 
-        onClicked : {root.launchClicked();}
+        onClicked : {MenuManager.showMenu("launcher")}
     }
     // --- Left Widget (Stats Leaf) ---
     MyCard {
@@ -73,7 +70,7 @@ PanelWindow {
         
         Workspace {} // Make sure this matches your component file name
     }
-
+    // --- Left Widgets (system controls) --
     MyCard {
         anchors.right: parent.right
         color: bg_color

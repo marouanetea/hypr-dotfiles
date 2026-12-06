@@ -3,7 +3,6 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
-import "../LauncherComponenents"
 import "../widgets"
 import "../config"
 import "../Services"
@@ -39,7 +38,7 @@ MyMenuCard {
         modelVersion : DesktopEntriesService.appsModelVersion
         onPressed : (funcData) => {
             funcData.execute();
-            root.close();
+            root.hide();
         }
         KeyNavigation.right : sidemenuListView
     }
@@ -61,7 +60,7 @@ MyMenuCard {
 
         function execute (funcData : var) {
             funcData.execute();
-            root.close();
+            root.hide();
         }
         onButtonClicked : (funcData) => execute(funcData);
         onReturnKeyPressed : (funcData) => execute(funcData);

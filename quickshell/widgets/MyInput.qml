@@ -6,7 +6,7 @@ import "../config"
 TextField {
     id: root
 
-    property bool disableRightLeftKeys : false
+    property bool disableRightLeftKeys : false //todo : implement this
     color: Colors.window_fg
     placeholderTextColor: Colors.window_fg
 
@@ -30,6 +30,19 @@ TextField {
 
         border.color: root.activeFocus ? Colors.accent_bg_primary : Colors.accent_fg_secondary
         border.width: 1
+    }
+
+    //disable right clicking
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.RightButton
+        propagateComposedEvents: true
+        onPressed: function(mouse) {
+            mouse.accepted = true
+        }
+        onClicked: function(mouse) {
+            mouse.accepted = true
+        }
     }
 
     property alias innerBackground : backgroundRect

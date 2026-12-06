@@ -52,8 +52,8 @@ MyCard {
     property color fgColor : Colors.window_fg
     property color accentBgColor : Colors.accent_bg_primary
     property color accentFgColor : Colors.accent_fg_primary
-    property color iconBgColor : Colors.accent_bg_secondary
-    property color iconFgColor : Colors.accent_fg_secondary
+    property color iconBgColor : "transparent"
+    property color iconFgColor : Colors.window_fg
     property color highlighColor : Colors.window_fg
     
     property bool selected : false
@@ -77,7 +77,8 @@ MyCard {
     border.color : buttonFgColor
 
     //------ Font properties -------//
-    property int fontPixelSize : Config.fontSizeText
+    property int descriptionFontSize : Config.fontSizeTextSmall
+    property int textFontSize : Config.fontSizeText
     property real textLineHeight : Config.lineHeight
     property var textHorizontalAlignment : (icon =="") ? Text.AlignHCenter : Text.AlignLeft
     property var textElide : Text.ElideRight
@@ -86,6 +87,8 @@ MyCard {
     //------ Default padding and sizes ------//
     horizontalPadding: Config.defaultPadding
     verticalPadding: Config.defaultPadding 
+    width : Config.defaultButtonWidth
+    height : Config.defaultButtonHeight
     //------ Content aliases ------------------------//
     property alias text: textItem.text
     property alias description: descriptionItem.text
@@ -154,7 +157,7 @@ MyCard {
             id : textItem
             anchors.fill: parent
             font.family: Config.fontFamily
-            font.pixelSize: fontPixelSize
+            font.pixelSize: textFontSize
             elide : textElide
             wrapMode : textWrap
             horizontalAlignment: textHorizontalAlignment
@@ -174,7 +177,7 @@ MyCard {
             id : descriptionItem
             anchors.fill: parent
             font.family: Config.fontFamily
-            font.pixelSize: fontPixelSize
+            font.pixelSize: descriptionFontSize
             elide : textElide
             wrapMode : textWrap
             horizontalAlignment: textHorizontalAlignment

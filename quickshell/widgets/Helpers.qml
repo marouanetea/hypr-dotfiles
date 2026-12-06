@@ -62,4 +62,83 @@ QtObject {
 
         return Qt.rgba(outR, outG, outB, outAlpha);
     }
+
+    // ---------------------------------- Coies list models in a minimal way, assumes an ID -------------
+        // Extracts data field names from a ListElement (ignoring functions/methods)
+    function getElementFields(element) {
+        const fields = []
+        for (const key in element) {
+            if (typeof element[key] !== "function")
+                fields.push(key)
+        }
+        return fields
+    }
+
+    // Copies a ListElement at `index` into a plain JS object for the given `fields`
+    function cloneElement(model, index, fields) {
+        const item = model.get(index)
+        const copy = {}
+        for (const field of fields)
+            copy[field] = item[field]
+        return copy
+    }
+
+    // Updates `listModelA` to match `listModelB` using `idField` as the unique identifier.
+    // Two items are treated as the same item iff their `idField` values match.
+    function updateListModelById(listModelA, listModelB, idField) {
+
+            console.log("updating : .... " )
+
+        // Infer shared field names from listModelB (or listModelA if B is empty)
+        let fields = []
+        if (listModelB.count > 0)
+            fields = getElementFields(listModelB.get(0))
+        else if (listModelA.count > 0)
+            fields = getElementFields(listModelA.get(0))
+
+        // Index desired items from listModelB by their ID
+        const desiredById = new Map()
+        const desiredIds = []
+
+        for (let i = 0; i < listModelB.count; ++i) {
+            const entry = cloneElement(listModelB, i, fields)
+            const id = entry[idField]
+            desiredById.set(id, entry)
+            desiredIds.push(id)
+        }
+
+        // 1. Remove only items from listModelA whose ID is no longer in listModelB
+        for (let i = listModelA.count - 1; i >= 0; --i) {
+            const id = listModelA.get(i)[idField]
+            if (!desiredById.has(id))
+               listModelA.remove(i)
+        }
+
+        // 2. For each ID in listModelB: keep existing item (move + patch fields) or insert new
+        for (let targetIdx = 0; targetIdx < desiredIds.length; ++targetIdx) {
+            const id = desiredIds[targetIdx]
+            const nextEntry = desiredById.get(id)
+
+            let existingIdx = -1
+            for (let j = targetIdx; j < listModelA.count; ++j) {
+                if (listModelA.get(j)[idField] === id) {
+                    existingIdx = j
+                    break
+                }
+            }
+
+            if (existingIdx === -1) {
+                listModelA.insert(targetIdx, nextEntry)
+            } else {
+                if (existingIdx !== targetIdx)
+                    listModelA.move(existingIdx, targetIdx, 1)
+
+                const currentItem = listModelA.get(targetIdx)
+                for (const field of fields) {
+                    if (currentItem[field] !== nextEntry[field])
+                        listModelA.setProperty(targetIdx, field, nextEntry[field])
+                }
+            }
+        }
+    }
 }

@@ -98,8 +98,9 @@ MyCard {
                 id: emptyPlaceHolder
                 visible : !wsListView.visible
 
-                implicitWidth : workspace.innerHeight
-                implicitHeight : workspace.innerHeight
+                width : workspace.innerHeight
+                height : workspace.innerHeight
+                
                 icon : " "
                 verticalPadding : isActive ? 0 : 8
                 Behavior on verticalPadding {

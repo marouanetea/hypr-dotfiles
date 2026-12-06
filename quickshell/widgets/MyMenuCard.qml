@@ -38,10 +38,10 @@ PanelWindow {
     function toggle() { 
         active = !active;
     }
-    function open() {
+    function show() {
         active = true;
     }
-    function close() {
+    function hide() {
         active = false;
     }
 
@@ -70,7 +70,7 @@ PanelWindow {
             //key buttons 
             Keys.onPressed: (event) => {
                 if (event.key === Qt.Key_Escape ) {
-                    root.close();
+                    root.hide();
                     event.accepted = true;
                 }
             }

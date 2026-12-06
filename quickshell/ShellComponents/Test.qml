@@ -3,7 +3,6 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
-import "../LauncherComponenents"
 import "../widgets"
 import "../config"
 import "../Services"

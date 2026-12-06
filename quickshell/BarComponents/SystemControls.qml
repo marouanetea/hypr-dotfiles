@@ -4,6 +4,7 @@ import Quickshell.Io
 import "../Services"
 import "../config"
 import "../widgets"
+import "../ShellComponents"
 
 RowLayout {
     anchors.fill : parent
@@ -88,7 +89,7 @@ RowLayout {
         onRightClicked : {bluetoothProc.running = true;}
     }
 
-    //Wifi
+    //network manager
     MyButton {
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -103,8 +104,7 @@ RowLayout {
         property Process wifiProc : Process{
             command: ["setsid", "-f", "nmgui"]
             }
-        onClicked: {wifiProc.running = true;}
-        onRightClicked : {wifi.running = true;}
+        onClicked: {MenuManager.showMenu("networkMenu")}
     }
 
     //Notification center aka SwayNC

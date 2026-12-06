@@ -13,6 +13,7 @@ Rectangle {
     property ListModel model
     property int modelVersion : 0
     property ListModel filterdModel : ListModel{ }
+    property ListModel updatedFilterdModel : ListModel{ }
     property bool unsetOnFocus : true
 
     signal pressed(funcData : var)
@@ -32,9 +33,10 @@ Rectangle {
     }
 
     function updateFilter(){
-        console.log("update fileter called with model count ", model.count)
-        filterdModel.clear();
         if(!model) return;
+        
+        updatedFilterdModel.clear();
+        
 
         let query = searchInput.text.toLowerCase().trim();
 
@@ -42,8 +44,11 @@ Rectangle {
             for (let i = 0; i < model.count; i++) {
                 let entry = model.get(i);
                 if (!entry) continue;
-                filterdModel.append(entry);
+                //sometimes an object loses its funcData due to another process, without being removed from here
+                if (!entry.funcData) continue;
+                updatedFilterdModel.append(entry);
             }
+            Helpers.updateListModelById(filterdModel, updatedFilterdModel, "funcData");           
             return;
         }
 
@@ -53,9 +58,10 @@ Rectangle {
         for (let i = 0; i < model.count; i++) {
             let entry = model.get(i);
             if (!entry) continue;
+            if (!entry.funcData) continue;
 
             let keywords = entry.keywords ? entry.keywords.split(";") : [];
-            let score = 0
+            let score = 0;
 
         for (let j = 0; j < keywords.length; j++) {
             let keyword = keywords[j] ? keywords[j].toLowerCase() : "";
@@ -77,8 +83,10 @@ Rectangle {
     
         // Populate ListModel
         for (let i = 0; i < results.length; i++)
-            filterdModel.append(results[i].entry);
+            updatedFilterdModel.append(results[i].entry);
 
+        //update it in a minimal way
+        Helpers.updateListModelById(filterdModel, updatedFilterdModel, "funcData");
     }
 
     MyInput {
@@ -91,6 +99,8 @@ Rectangle {
         focus : true
         onTextChanged : { 
             updateFilter();
+                    //select 0
+            listView.setCurrentIndex(0);
         }
     }
     Rectangle {

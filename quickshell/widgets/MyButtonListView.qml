@@ -27,39 +27,41 @@ ListView {
 
     //movement handling
     property bool enableMouseHover : true
-    property bool isMoving : false
-    onMovementStarted : {
+    readonly property int count : model.count
+    onCurrentIndexChanged : {
         enableMouseHover = false;
-        isMoving =true;
-    }
-    onMovementEnded : {isMoving = false}
-    onCurrentIndexChanged : {enableMouseHover = false}
+        positionViewAtIndex(currentIndex, ListView.Contain)}
+    onMovementStarted :  {enableMouseHover = false}
+    onCountChanged : {enableMouseHover = false}
 
-    //highlight for animating scrolling
+    //highlight for animating scrolling in edge cases (more robust positioning is handled by setCurrentIndex(...))
     highlight : Rectangle { color: "transparent" }
-    highlightMoveDuration : 0
+    highlightMoveDuration : 0 
 
     //scrolling
     MouseArea {
         anchors.fill: root
-        propagateComposedEvents : true
+        propagateComposedEvents: true
         onWheel : (wheel) => {
-            root.flick(0,wheel.angleDelta.y*10);
+            if(wheel.pixelDelta.y > 0) moveCurrentIndex(-1);
+            if(wheel.pixelDelta.y < 0) moveCurrentIndex(+1);
         }
     }
 
     //functions
+    function setCurrentIndex(value : int){
+        if(value < count && value > -1){
+            currentIndex = value;
+        }
+        
+    }
     function unsetCurrentIndex(){
         lastIndex = currentIndex >=0 ? currentIndex : 0;
         currentIndex = -1;
     }
     function resetCurrentIndex(){
-        currentIndex = lastIndex;
+        setCurrentIndex(lastIndex);
         lastIndex = 0;
-    }
-    function setCurrentIndex(value : int){
-        if(value < count && value > -1)
-            currentIndex = value;
     }
     function moveCurrentIndex(value : int){
         setCurrentIndex(currentIndex + value);
@@ -93,24 +95,30 @@ ListView {
 
         selected : index == root.currentIndex && root.enableSelect && (root.activeFocus || root.focusOverride)
 
-        onClicked : root.buttonClicked(funcData)
-        onRightClicked : root.buttonRightClicked(funcData)
+        onClicked : {
+            root.setCurrentIndex (index);
+            root.buttonClicked(funcData);
+        }
+        onRightClicked : {
+            root.setCurrentIndex (index);
+            root.buttonRightClicked(funcData)
+        }
 
         onMouseEntered : {
             if(root.enableMouseHover && root.currentIndex != index){
-                root.currentIndex = index;
-                root.buttonMouseEntered(funcData)
+                root.setCurrentIndex (index);
+                root.buttonMouseEntered(funcData);
             }
             if(root.activeFocusOnHover && !root.activeFocus)
                 root.forceActiveFocus()
         }
         onMouseMoved : {
             if(root.enableMouseHover && root.currentIndex != index){
-                root.currentIndex = index;
-                root.buttonMouseEntered(funcData)
+                root.setCurrentIndex (index);
+                root.buttonMouseEntered(funcData);
             }
-            if(!root.isMoving)  // <- The order of the if statements is importent, it's how we skip the one frame where things move
-                root.enableMouseHover = true;
+            if(!root.moving)  // <- The order of the if statements is importent, it's how we skip the one frame where things move
+                Qt.callLater (() => {root.enableMouseHover = true});
         }
     }
 }

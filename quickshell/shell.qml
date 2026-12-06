@@ -22,14 +22,19 @@ ShellRoot {
             // or instantiate it directly per screen variant:
             Bar {
                 screen: barScope.modelData
-                onLaunchClicked: { launcher.toggle();}
             }
         }
     }
-    Scope {
-        Launcher {id : launcher}
+
+    Scope{
+        Launcher{ id : launcher}
     }
-    Scope {
-        Test {id : test}
+    Scope{
+        NetworkMenu{ id : networkMenu}
+    }
+
+    Component.onCompleted : {
+        MenuManager.registerMenu(launcher, "launcher");
+        MenuManager.registerMenu(networkMenu, "networkMenu");
     }
 }

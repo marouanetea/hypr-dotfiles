@@ -5,8 +5,13 @@ QtObject {
     // Fonts
     property string fontFamily: "Dubai"
     property string nerdFontFamily : "JetBrainsMono Nerd Font Propo"
+    property string monoFontFamily : "Adwaita Mono"
     property int fontSizeText: 14
-    property real lineHeight: 0.7
+    property int fontSizeTextSmall : 12
+    property int fontSizeTextMedium: 16
+    property int fontSizeTextLarge: 20
+    property int fontSizeTextHuge: 50
+    property real lineHeight: 0.6
 
     //general values
     property int defaultRadius: 10
@@ -18,12 +23,27 @@ QtObject {
     property int defaultInputPadding : 12
     property int defaultInputHeight : 40
 
+    //buttons
+    property int defaultButtonWidth : 100
+    property int defaultButtonHeight : 50
+
     //Launcher
     property int launcherWidth : 600
     property int launcherHeight : 652
     property int launcherPadding : 8
     property int sideMenuButtonHeight : 45
     property int launcherButtonHeight : 58
+
+    //menus
+    property int menuWidth : 500
+    property int menuHeight : 500
+    property int menuPadding : 16
+    property int menuSpacing : 8
+    property int buttonHeight : 58
+
+    //popup
+    property real popupShadowAlpha : 0.9
+    property var popupShadowColor : Qt.alpha("black", popupShadowAlpha)
 
 
     // Spacings & Layout

@@ -38,7 +38,7 @@ QtObject {
     property int appsModelVersion : 0
     property var rawApps : DesktopEntries.applications.values
 
-function updateListModel() {
+    function updateListModel() {
         root.appsModel.clear();
 
         let results = [];
@@ -72,7 +72,7 @@ function updateListModel() {
         }
         appsModelVersion = appsModelVersion > 1000 ? 0 : appsModelVersion+1
     }
-    onRawAppsChanged : {updateListModel(); console.log("from raw apps changed")}
+    onRawAppsChanged : {updateListModel();}
 
     Component.onCompleted: {
         updateListModel();
